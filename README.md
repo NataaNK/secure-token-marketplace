@@ -44,9 +44,23 @@ key_passphrase.py   reads KEY_PASSPHRASE from the environment
 data/               runtime state — gitignored, created on first run
 ```
 
-## Notes
+## A note on the keys in this repository's history
 
-Private keys, user records and the CRL are deliberately **not** committed: `data/*.json` and
-`*.pem` are gitignored and regenerated locally. An earlier revision of this repository shipped
-sample keys together with the passphrase that opened them; the history was rebuilt to remove
-them.
+Earlier revisions of this repository committed the RSA keypairs the assignment generated,
+alongside the passphrase that decrypts them. To be explicit, since this is a cryptography
+project and the question is a fair one to ask: **those were throwaway keys generated for a
+university exercise.** They protected nothing, were never connected to any real system or
+account, and the passphrase was never used anywhere else. There is nothing to compromise here.
+
+They are gone from the working tree anyway, because committing a private key next to the
+passphrase that opens it is the wrong habit whether or not the key matters. What the repository
+does now is what it should have done from the start:
+
+- keys are generated on first run, never committed — `*.pem` and `*.key` are gitignored
+- the passphrase comes from `KEY_PASSPHRASE` in the environment, and the program refuses to
+  start without it rather than falling back to a default
+- user records, offers and the CRL are runtime state, not source, and are gitignored too
+
+The old commits remain reachable in the git history. Rewriting them away would have been
+theatre: a force-push does not delete anything from a Git host, so the honest thing is to say
+what the keys were and why they do not matter.
